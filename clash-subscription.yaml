@@ -1,0 +1,30 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: rule
+log-level: info
+
+proxies:
+  - name: Oracle-大阪
+    type: vless
+    server: 129.225.144.59
+    port: 443
+    uuid: deaec6e2-272d-4c1d-bb87-28e7a09ad965
+    network: tcp
+    tls: true
+    servername: www.apple.com
+    reality-opts:
+      public-key: HlXzFZEzi041E09xV2NPrzphHk-BIaVvIz_qC5mmNFE
+      short-id: 7ed74ab4
+    fingerprint: chrome
+    udp: true
+
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies:
+      - Oracle-大阪
+      - DIRECT
+
+rules:
+  - MATCH,PROXY
